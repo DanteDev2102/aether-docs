@@ -1,0 +1,58 @@
+---
+title: Aether
+description: A type-safe web framework for Go, built on net/http, with a zero-reflection core as its design goal.
+template: splash
+hero:
+  tagline: A type-safe web framework for Go. Built on net/http, batteries included, and designed around a zero-reflection core.
+  image:
+    file: ../../assets/logo.svg
+  actions:
+    - text: Get started
+      link: /aether-docs/getting-started/introduction/
+      icon: right-arrow
+    - text: Design decisions
+      link: /aether-docs/decisions/
+      variant: minimal
+    - text: View on GitHub
+      link: https://github.com/DanteDev2102/aether
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+```go
+type App struct{ Version string }
+
+type CreateUser struct {
+	Name  string `json:"name"`
+	Email string `json:"email"`
+}
+
+app := aether.New(&aether.Config[App]{Global: App{Version: "1.0.0"}})
+r := app.Router()
+
+// The body arrives decoded and typed. Malformed JSON never reaches the handler.
+aether.Post(r, "/users", func(c *aether.Context[App], body CreateUser) {
+	_ = c.JSON(http.StatusCreated, body)
+})
+```
+
+<CardGrid stagger>
+	<Card title="Typed end to end" icon="seti:go">
+		Application state is a typed `*T`, not a map of `interface{}`. Request bodies are
+		decoded into the type your handler declares, so mistakes fail at compile time.
+	</Card>
+	<Card title="100% net/http" icon="puzzle">
+		Every route is a standard `http.Handler` on `http.ServeMux`. Standard middlewares,
+		`httptest` and HTTP/2 work as they are.
+	</Card>
+	<Card title="Batteries included" icon="rocket">
+		Graceful shutdown, cron jobs, caching, structured logging and security
+		middlewares (CORS, JWT, CSRF, rate limiting, Helmet, gzip) ship with the framework.
+	</Card>
+	<Card title="Measured, not claimed" icon="setting">
+		Performance work is driven by benchmarks and profiles against Gin, Echo, Chi
+		and Fiber. The methodology and results are published.
+	</Card>
+</CardGrid>
