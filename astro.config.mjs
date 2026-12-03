@@ -14,9 +14,6 @@ export default defineConfig({
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/DanteDev2102/aether' },
 			],
-			editLink: {
-				baseUrl: 'https://github.com/DanteDev2102/aether-docs/edit/main/',
-			},
 			customCss: ['./src/styles/custom.css'],
 			lastUpdated: true,
 			sidebar: [
